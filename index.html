@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Upload Image</h2>
+
+<input type="file" id="image">
+
+<button onclick="uploadImage()">
+Upload
+</button>
+
+<br><br>
+
+<img id="preview" width="300">
+
+<script>
+
+async function uploadImage(){
+
+const file=
+document.getElementById(
+"image"
+).files[0];
+
+const formData=
+new FormData();
+
+formData.append(
+"image",
+file
+);
+
+const response=
+await fetch(
+"/upload",
+{
+method:"POST",
+body:formData
+}
+);
+
+const data=
+await response.json();
+
+document
+.getElementById(
+"preview"
+).src=data.imageUrl;
+
+}
+
+</script>
+
+</body>
+</html>
